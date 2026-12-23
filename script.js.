@@ -1,0 +1,11 @@
+document.addEventListener("DOMContentLoaded", function () {
+  console.log("ZENVORA está funcionando");
+
+  const botones = document.querySelectorAll("button");
+
+  botones.forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      console.log("Botón seleccionado:", boton.textContent);
+    });
+  });
+});

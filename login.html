@@ -1,1 +1,61 @@
 
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión - ZENVORA</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .login {
+      background: #1c293b;
+      padding: 30px;
+      border-radius: 15px;
+      width: 85%;
+      max-width: 350px;
+      text-align: center;
+    }
+    h1 { color: #27d6b0; }
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 0;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    button {
+      background: #27d6b0;
+      color: #101827;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    a { color: #27d6b0; }
+  </style>
+</head>
+<body>
+  <div class="login">
+    <h1>ZENVORA</h1>
+    <p>Bienvenido de nuevo</p>
+    <form onsubmit="event.preventDefault(); alert('El inicio de sesión estará disponible cuando conectemos el sistema de usuarios.');">
+      <input type="email" placeholder="Correo electrónico" required>
+      <input type="password" placeholder="Contraseña" required>
+      <button type="submit">Iniciar sesión</button>
+    </form>
+    <p>¿No tienes cuenta? <a href="register.html">Regístrate</a></p>
+    <a href="index.html">Volver al inicio</a>
+  </div>
+</body>
+</html>
+
+HTML

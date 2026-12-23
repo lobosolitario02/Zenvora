@@ -1,0 +1,74 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi billetera - ZENVORA</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+header {
+  background: #1c293b;
+  padding: 20px;
+  text-align: center;
+}
+h1 { color: #27d6b0; }
+main { padding: 20px; }
+.card {
+  background: #1c293b;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+.balance {
+  font-size: 36px;
+  color: #27d6b0;
+  font-weight: bold;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  background: #27d6b0;
+  color: #101827;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+a {
+  display: block;
+  color: #27d6b0;
+  text-align: center;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>ZENVORA</h1>
+<p>Mi billetera digital</p>
+</header>
+<main>
+<div class="card">
+<h2>Balance disponible</h2>
+<div class="balance">$0.00</div>
+<p>USD</p>
+</div>
+<div class="card">
+<h3>Retirar ganancias</h3>
+<p>Consulta tus ganancias y las opciones de retiro disponibles.</p>
+<button onclick="alert('Los retiros estarán disponibles cuando conectemos el sistema de pagos.')">Solicitar retiro</button>
+</div>
+<div class="card">
+<h3>Historial de movimientos</h3>
+<p>Todavía no tienes movimientos registrados.</p>
+</div>
+<a href="dashboard.html">Volver al panel principal</a>
+</main>
+</body>
+</html>

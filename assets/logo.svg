@@ -1,0 +1,7 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <rect width="500" height="500" rx="90" fill="#101827"/>
+  <circle cx="250" cy="220" r="145" fill="none" stroke="#27d6b0" stroke-width="8"/>
+  <path d="M160 135 L250 135 L340 305 L250 305 L160 135 M160 365 L250 195 L340 365" fill="none" stroke="#27d6b0" stroke-width="20" stroke-linejoin="round"/>
+  <text x="250" y="440" font-family="Arial" font-size="42" font-weight="bold" text-anchor="middle" fill="#ffffff">ZENVORA</text>
+</svg>

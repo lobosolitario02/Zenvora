@@ -1,8 +1,107 @@
-<img src="assets/logo.svg" alt="Logo ZENVORA" width="150">
-
-ZENVORA 🌎
-Your World, Your Rewards
-Gana recompensas completando misiones digitales.
-
-Comenzar
-Estamos construyendo algo grande.
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a3a">
+<title>ZENVORA — Your World, Your Rewards</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1228;--panel:#141f3e;--line:#2a3962;--mint:#42e2bd;--blue:#7188ff;--muted:#aab6d6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#1a2a58 0,#0b1228 48%);color:#f6f8ff;font:16px system-ui,Arial,sans-serif;min-height:100vh}
+header{max-width:1050px;margin:auto;padding:24px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:2px;color:var(--mint);font-size:23px}.tag{color:var(--muted);font-size:13px}
+main{max-width:1050px;margin:25px auto;padding:0 20px 50px}.panel{background:#141f3eee;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 16px 50px #0004}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:10px 0}.hero p{color:var(--muted);line-height:1.6}.eyebrow{color:var(--mint);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button,.button{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--mint);color:#071a27}.secondary{background:#26365f;color:white;border:1px solid #40517d}
+button:disabled{opacity:.55;cursor:wait}
+.auth{max-width:470px;margin:30px auto}.auth h2{margin:0 0 8px}.muted{color:var(--muted)}label{display:block;margin:14px 0 6px;color:#dce4ff;font-size:14px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #394b79;background:#0d1732;color:white;font:inherit}
+.notice{margin-top:14px;padding:12px;border-radius:10px;background:#1b3151;color:#cfe7ff;display:none}.error{background:#482538;color:#ffd8e2}
+.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#0e1833;border:1px solid var(--line);border-radius:14px;padding:18px}.stat strong{display:block;font-size:27px;color:var(--mint)}.stat span{color:var(--muted);font-size:13px}
+.section-title{margin:28px 0 12px}.empty{padding:18px;border:1px dashed #40517d;border-radius:12px;color:var(--muted)}
+footer{text-align:center;color:#7f8db5;font-size:12px;padding:25px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.panel{padding:20px}header{padding:18px 16px}main{padding:0 14px 35px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">ZENVORA 🌎</div><div class="tag">YOUR WORLD, YOUR REWARDS</div></div><button id="logoutTop" class="secondary hidden">Cerrar sesión</button></header>
+<main>
+<section id="home" class="panel hero">
+ <div><div class="eyebrow">Earn · Complete · Get Rewarded</div><h1>Tu mundo.<br><span style="color:var(--mint)">Tus recompensas.</span></h1>
+ <p>Una plataforma en desarrollo para reunir misiones digitales, puntos y recompensas en un solo lugar.</p>
+ <div class="actions"><button class="primary" id="goRegister">Crear cuenta</button><button class="secondary" id="goLogin">Iniciar sesión</button></div></div>
+ <div class="panel"><div class="eyebrow">Bienvenido a ZENVORA</div><h2>Empieza tu camino</h2><p class="muted">Crea tu cuenta para acceder a tu espacio personal. Las misiones y los retiros se habilitarán cuando estén implementados y verificados.</p></div>
+</section>
+<section id="authPanel" class="panel auth hidden">
+ <h2 id="authTitle">Crear cuenta</h2><p class="muted" id="authSubtitle">Regístrate para comenzar.</p>
+ <form id="authForm">
+  <div id="nameWrap"><label for="displayName">Nombre</label><input id="displayName" autocomplete="name" maxlength="80" placeholder="Tu nombre"></div>
+  <div id="countryWrap"><label for="country">País</label><input id="country" maxlength="80" placeholder="Tu país"></div>
+  <label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" required placeholder="correo@ejemplo.com">
+  <label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Mínimo 8 caracteres">
+  <div class="actions"><button id="submitAuth" class="primary" type="submit">Crear cuenta</button><button id="backHome" class="secondary" type="button">Volver</button></div>
+ </form><div id="notice" class="notice" role="status"></div>
+ <p class="muted" style="font-size:13px;margin-top:18px"><span id="switchText">¿Ya tienes cuenta?</span> <a href="#" id="switchMode" style="color:var(--mint)">Inicia sesión</a></p>
+</section>
+<section id="dashboard" class="panel hidden">
+ <div class="eyebrow">Tu espacio personal</div><h1 style="margin:8px 0">Hola, <span id="userName" style="color:var(--mint)">usuario</span></h1><p class="muted" id="userEmail"></p>
+ <div class="stats"><div class="stat"><strong id="points">0</strong><span>Puntos disponibles</span></div><div class="stat"><strong id="rewardCount">0</strong><span>Recompensas activas</span></div><div class="stat"><strong>En preparación</strong><span>Misiones y retiros</span></div></div>
+ <h2 class="section-title">Recompensas</h2><div id="rewards" class="empty">Todavía no hay recompensas publicadas.</div>
+ <h2 class="section-title">Actividad reciente</h2><div id="activity" class="empty">Todavía no tienes movimientos.</div>
+ <p class="muted" style="font-size:12px;margin-top:22px">ZENVORA está en desarrollo. Los puntos no representan dinero y no hay retiros habilitados todavía.</p>
+</section>
+</main>
+<footer>© ZENVORA · Plataforma en desarrollo</footer>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL = 'https://pupdcaxzweqnfochykyz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_GzNQgDeQ3-D1Ri34GgwKIw_xr68T0-B';
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let mode = 'register';
+function show(id){['home','authPanel','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function message(text,isError=false){$('notice').textContent=text;$('notice').className='notice'+(isError?' error':'');$('notice').style.display='block';}
+function setMode(next){mode=next;$('authTitle').textContent=next==='register'?'Crear cuenta':'Iniciar sesión';$('authSubtitle').textContent=next==='register'?'Regístrate para comenzar.':'Entra a tu cuenta de ZENVORA.';$('nameWrap').classList.toggle('hidden',next!=='register');$('countryWrap').classList.toggle('hidden',next!=='register');$('submitAuth').textContent=next==='register'?'Crear cuenta':'Iniciar sesión';$('switchText').textContent=next==='register'?'¿Ya tienes cuenta?':'¿No tienes cuenta?';$('switchMode').textContent=next==='register'?'Inicia sesión':'Regístrate';$('notice').style.display='none';show('authPanel');}
+$('goRegister').onclick=()=>setMode('register');$('goLogin').onclick=()=>setMode('login');$('backHome').onclick=()=>show('home');$('switchMode').onclick=e=>{e.preventDefault();setMode(mode==='register'?'login':'register');};
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=$('submitAuth');btn.disabled=true;
+ const email=$('email').value.trim();const password=$('password').value;let result;
+ try{
+  if(mode==='register'){
+   result=await supabase.auth.signUp({email,password,options:{data:{display_name:$('displayName').value.trim(),country:$('country').value.trim()},emailRedirectTo:location.origin+location.pathname}});
+   if(result.error) throw result.error;
+   if(result.data.session){await ensureProfile(result.data.user);await loadDashboard(result.data.user);}
+   else message('Cuenta creada. Revisa tu correo y confirma la dirección antes de iniciar sesión.');
+  }else{
+   result=await supabase.auth.signInWithPassword({email,password});
+   if(result.error) throw result.error;
+   await ensureProfile(result.data.user);await loadDashboard(result.data.user);
+  }
+ }catch(err){message(err.message||'No se pudo completar la operación.',true);}
+ finally{btn.disabled=false;}
+});
+async function ensureProfile(user){
+ const display=(user.user_metadata?.display_name||user.email?.split('@')[0]||'Usuario').toString();
+ const country=(user.user_metadata?.country||'').toString();
+ const {error}=await supabase.from('profiles').upsert({id:user.id,display_name:display,country,updated_at:new Date().toISOString()},{onConflict:'id'});
+ if(error) console.warn('Perfil:',error.message);
+}
+async function loadDashboard(user){
+ show('dashboard');$('logoutTop').classList.remove('hidden');$('userEmail').textContent=user.email||'';
+ const {data:profile}=await supabase.from('profiles').select('display_name').eq('id',user.id).maybeSingle();
+ $('userName').textContent=profile?.display_name||user.user_metadata?.display_name||'Usuario';
+ const {data:ledger,error:ledgerError}=await supabase.from('points_ledger').select('points,reason,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10);
+ if(!ledgerError){$('points').textContent=(ledger||[]).reduce((sum,row)=>sum+Number(row.points||0),0).toLocaleString('es-DO');}
+ const {data:rewards,error:rewardError}=await supabase.from('rewards').select('id,title,description,points_cost').eq('is_active',true).order('points_cost');
+ if(!rewardError){$('rewardCount').textContent=(rewards||[]).length;$('rewards').innerHTML=(rewards||[]).length?rewards.map(r=>`<div style="padding:12px 0;border-bottom:1px solid #2a3962"><b>${escapeHtml(r.title)}</b><div class="muted">${escapeHtml(r.description||'')}</div><small>${Number(r.points_cost)} puntos</small></div>`).join(''):'Todavía no hay recompensas publicadas.';}
+ $('activity').innerHTML=(ledger||[]).length?ledger.map(x=>`<div style="padding:10px 0;border-bottom:1px solid #2a3962"><b>${Number(x.points)>0?'+':''}${Number(x.points)} puntos</b><div class="muted">${escapeHtml(x.reason||'Movimiento')} · ${new Date(x.created_at).toLocaleDateString('es-DO')}</div></div>`).join(''):'Todavía no tienes movimientos.';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('logoutTop').onclick=async()=>{await supabase.auth.signOut();$('logoutTop').classList.add('hidden');show('home');};
+supabase.auth.onAuthStateChange((event,session)=>{if(session?.user)loadDashboard(session.user);});
+const {data:{session}}=await supabase.auth.getSession();if(session?.user)await loadDashboard(session.user);
+</script>
+</body>
+</html>

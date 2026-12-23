@@ -3,105 +3,208 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101a3a">
-<title>ZENVORA — Your World, Your Rewards</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1228;--panel:#141f3e;--line:#2a3962;--mint:#42e2bd;--blue:#7188ff;--muted:#aab6d6}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#1a2a58 0,#0b1228 48%);color:#f6f8ff;font:16px system-ui,Arial,sans-serif;min-height:100vh}
-header{max-width:1050px;margin:auto;padding:24px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:900;letter-spacing:2px;color:var(--mint);font-size:23px}.tag{color:var(--muted);font-size:13px}
-main{max-width:1050px;margin:25px auto;padding:0 20px 50px}.panel{background:#141f3eee;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 16px 50px #0004}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:10px 0}.hero p{color:var(--muted);line-height:1.6}.eyebrow{color:var(--mint);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-button,.button{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
-.primary{background:var(--mint);color:#071a27}.secondary{background:#26365f;color:white;border:1px solid #40517d}
-button:disabled{opacity:.55;cursor:wait}
-.auth{max-width:470px;margin:30px auto}.auth h2{margin:0 0 8px}.muted{color:var(--muted)}label{display:block;margin:14px 0 6px;color:#dce4ff;font-size:14px}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #394b79;background:#0d1732;color:white;font:inherit}
-.notice{margin-top:14px;padding:12px;border-radius:10px;background:#1b3151;color:#cfe7ff;display:none}.error{background:#482538;color:#ffd8e2}
-.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#0e1833;border:1px solid var(--line);border-radius:14px;padding:18px}.stat strong{display:block;font-size:27px;color:var(--mint)}.stat span{color:var(--muted);font-size:13px}
-.section-title{margin:28px 0 12px}.empty{padding:18px;border:1px dashed #40517d;border-radius:12px;color:var(--muted)}
-footer{text-align:center;color:#7f8db5;font-size:12px;padding:25px}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.panel{padding:20px}header{padding:18px 16px}main{padding:0 14px 35px}}
-</style>
+<meta name="theme-color" content="#08152b">
+<title>ZENVORA — Tu tiempo tiene valor</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><div><div class="brand">ZENVORA 🌎</div><div class="tag">YOUR WORLD, YOUR REWARDS</div></div><button id="logoutTop" class="secondary hidden">Cerrar sesión</button></header>
+<header class="topbar">
+<a class="brand" href="#inicio"><span class="brand-mark">Z</span><span>ZENVORA<small>EARN · ENJOY · REPEAT</small></span></a>
+<div class="top-actions">
+<span id="sessionLabel" class="session-label">Tu mundo. Tus recompensas.</span>
+<button id="logoutTop" class="btn btn-outline hidden">Cerrar sesión</button>
+</div>
+</header>
 <main>
-<section id="home" class="panel hero">
- <div><div class="eyebrow">Earn · Complete · Get Rewarded</div><h1>Tu mundo.<br><span style="color:var(--mint)">Tus recompensas.</span></h1>
- <p>Una plataforma en desarrollo para reunir misiones digitales, puntos y recompensas en un solo lugar.</p>
- <div class="actions"><button class="primary" id="goRegister">Crear cuenta</button><button class="secondary" id="goLogin">Iniciar sesión</button></div></div>
- <div class="panel"><div class="eyebrow">Bienvenido a ZENVORA</div><h2>Empieza tu camino</h2><p class="muted">Crea tu cuenta para acceder a tu espacio personal. Las misiones y los retiros se habilitarán cuando estén implementados y verificados.</p></div>
+<section id="home" class="hero shell">
+<div class="hero-copy">
+<span class="eyebrow">TU TIEMPO TIENE VALOR</span>
+<h1>Gana recompensas.<br><em>Crece sin fronteras.</em></h1>
+<p>ZENVORA reúne misiones, actividades y recompensas digitales en un solo espacio. Completa actividades verificables, acumula puntos y consulta tu billetera.</p>
+<div class="actions">
+<button id="goRegister" class="btn btn-primary">Crear cuenta</button>
+<button id="goLogin" class="btn btn-outline">Iniciar sesión</button>
+</div>
+<p class="small-note">Las recompensas y pagos dependen de actividades verificadas, fondos disponibles y proveedores habilitados.</p>
+</div>
+<div class="hero-visual">
+<div class="globe">🌐</div>
+<div class="floating-card"><span>✦</span><div><b>Tu próxima oportunidad</b><small>Misiones · Recompensas · Comunidad</small></div></div>
+</div>
 </section>
-<section id="authPanel" class="panel auth hidden">
- <h2 id="authTitle">Crear cuenta</h2><p class="muted" id="authSubtitle">Regístrate para comenzar.</p>
- <form id="authForm">
-  <div id="nameWrap"><label for="displayName">Nombre</label><input id="displayName" autocomplete="name" maxlength="80" placeholder="Tu nombre"></div>
-  <div id="countryWrap"><label for="country">País</label><input id="country" maxlength="80" placeholder="Tu país"></div>
-  <label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" required placeholder="correo@ejemplo.com">
-  <label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Mínimo 8 caracteres">
-  <div class="actions"><button id="submitAuth" class="primary" type="submit">Crear cuenta</button><button id="backHome" class="secondary" type="button">Volver</button></div>
- </form><div id="notice" class="notice" role="status"></div>
- <p class="muted" style="font-size:13px;margin-top:18px"><span id="switchText">¿Ya tienes cuenta?</span> <a href="#" id="switchMode" style="color:var(--mint)">Inicia sesión</a></p>
+<section id="authPanel" class="auth-card hidden">
+<span class="eyebrow">BIENVENIDO A ZENVORA</span>
+<h2 id="authTitle">Crear cuenta</h2>
+<p id="authSubtitle" class="muted">Regístrate para comenzar.</p>
+<form id="authForm">
+<div id="nameWrap"><label>Nombre completo<input id="displayName" maxlength="80" autocomplete="name" placeholder="Tu nombre"></label></div>
+<div id="countryWrap"><label>País<select id="country"><option value="">Selecciona tu país</option><option>República Dominicana</option><option>Estados Unidos</option><option>Puerto Rico</option><option>España</option><option>Otro</option></select></label></div>
+<label>Correo electrónico<input id="email" type="email" autocomplete="email" required placeholder="correo@ejemplo.com"></label>
+<label>Contraseña<input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="Mínimo 8 caracteres"></label>
+<div class="actions">
+<button id="submitAuth" class="btn btn-primary" type="submit">Crear cuenta</button>
+<button id="backHome" class="btn btn-outline" type="button">Volver</button>
+</div>
+</form>
+<div id="authNotice" class="notice hidden" role="status"></div>
+<p class="switch-line"><span id="switchText">¿Ya tienes cuenta?</span> <a href="#" id="switchMode">Inicia sesión</a></p>
 </section>
-<section id="dashboard" class="panel hidden">
- <div class="eyebrow">Tu espacio personal</div><h1 style="margin:8px 0">Hola, <span id="userName" style="color:var(--mint)">usuario</span></h1><p class="muted" id="userEmail"></p>
- <div class="stats"><div class="stat"><strong id="points">0</strong><span>Puntos disponibles</span></div><div class="stat"><strong id="rewardCount">0</strong><span>Recompensas activas</span></div><div class="stat"><strong>En preparación</strong><span>Misiones y retiros</span></div></div>
- <h2 class="section-title">Recompensas</h2><div id="rewards" class="empty">Todavía no hay recompensas publicadas.</div>
- <h2 class="section-title">Actividad reciente</h2><div id="activity" class="empty">Todavía no tienes movimientos.</div>
- <p class="muted" style="font-size:12px;margin-top:22px">ZENVORA está en desarrollo. Los puntos no representan dinero y no hay retiros habilitados todavía.</p>
+<section id="dashboard" class="hidden">
+<div class="welcome-row">
+<div><span class="eyebrow">TU ESPACIO PERSONAL</span><h1>Hola, <span id="userName" class="accent">miembro</span></h1><p id="userEmail" class="muted"></p></div>
+<div class="account-chip">Cuenta ZENVORA</div>
+</div>
+<nav class="tabs" aria-label="Secciones">
+<button class="tab active" data-view="overview">Inicio</button>
+<button class="tab" data-view="missions">Misiones</button>
+<button class="tab" data-view="wallet">Billetera</button>
+<button class="tab" data-view="rewards">Recompensas</button>
+<button class="tab" data-view="history">Historial</button>
+<button class="tab" data-view="account">Mi cuenta</button>
+<button id="adminTab" class="tab admin-tab hidden" data-view="admin">Administración</button>
+</nav>
+<section id="view-overview" class="view">
+<div class="stats">
+<article class="stat-card balance-card"><span>PUNTOS DISPONIBLES</span><strong id="pointsBalance">0</strong><small>Saldo de puntos confirmado</small></article>
+<article class="stat-card"><span>MISIONES ACTIVAS</span><strong id="activeMissionCount">0</strong><small>Oportunidades publicadas</small></article>
+<article class="stat-card"><span>SOLICITUDES DE RETIRO</span><strong id="withdrawalCount">0</strong><small>Solicitudes de tu cuenta</small></article>
+</div>
+<div class="two-col">
+<article class="panel">
+<div class="panel-heading"><div><span class="eyebrow">EMPIEZA A GANAR</span><h2>Misiones disponibles</h2></div><button class="text-btn" data-jump="missions">Ver todas →</button></div>
+<div id="overviewMissions" class="stack empty-state">Cargando misiones…</div>
+</article>
+<article class="panel">
+<span class="eyebrow">TU BILLETERA</span><h2>Resumen de saldo</h2>
+<div class="wallet-mini"><strong id="walletBalanceMini">0 pts</strong><span id="reservedPoints">0 puntos reservados</span></div>
+<p class="muted">Solicita un retiro cuando tengas puntos suficientes. El importe y el pago final se confirman según las condiciones del método disponible.</p>
+<button class="btn btn-primary" data-jump="wallet">Ir a mi billetera</button>
+</article>
+</div>
+<div class="notice info">Los puntos no son dinero en efectivo. Solo se convierten en pagos cuando ZENVORA verifica la actividad, dispone de fondos y habilita un método de pago para tu país.</div>
 </section>
+<section id="view-missions" class="view hidden">
+<div class="section-head"><div><span class="eyebrow">ACTIVIDADES VERIFICABLES</span><h2>Misiones disponibles</h2><p class="muted">Completa una misión y envía tu evidencia para revisión.</p></div></div>
+<div id="missionsList" class="mission-grid empty-state">Cargando…</div>
+<div class="notice info">Las misiones solo acreditan puntos después de que el equipo de ZENVORA apruebe la evidencia.</div>
+</section>
+<section id="view-wallet" class="view hidden">
+<div class="section-head"><div><span class="eyebrow">TUS RECOMPENSAS</span><h2>Mi billetera</h2></div></div>
+<div class="wallet-layout">
+<article class="panel wallet-balance"><span class="eyebrow">SALDO CONFIRMADO</span><strong id="walletBalance">0 pts</strong><p id="walletAvailable" class="muted">Disponible para solicitar</p><div class="divider"></div><span class="muted">Puntos reservados en solicitudes pendientes o aprobadas: <b id="walletReserved">0</b></span></article>
+<article class="panel">
+<h3>Solicitar retiro</h3><p class="muted">La solicitud quedará pendiente de revisión. No se enviará dinero automáticamente.</p>
+<form id="withdrawForm">
+<label>Puntos que deseas retirar<input id="withdrawPoints" type="number" min="1" step="1" required placeholder="Ej. 1000"></label>
+<label>Método de pago<select id="withdrawMethod" required><option value="">Selecciona un método</option><option value="paypal">PayPal</option><option value="bank_transfer">Transferencia bancaria</option><option value="payoneer">Payoneer</option><option value="binance">Binance</option><option value="local_wallet">Billetera local</option><option value="other">Otro</option></select></label>
+<label>Datos necesarios para recibir el pago<textarea id="withdrawDestination" rows="3" required maxlength="1200" placeholder="Escribe solo los datos necesarios para el método elegido"></textarea></label>
+<button class="btn btn-primary" type="submit">Enviar solicitud</button>
+</form>
+<div id="walletNotice" class="notice hidden" role="status"></div>
+</article>
+</div>
+<div class="notice warning">No hay una tasa de conversión ni proveedor de pagos aprobado configurado todavía. No se promete una cantidad en USD o RD$ hasta que esos datos estén confirmados.</div>
+<h3 class="subheading">Mis solicitudes</h3><div id="myWithdrawals" class="panel empty-state">Todavía no tienes solicitudes.</div>
+</section>
+<section id="view-rewards" class="view hidden">
+<div class="section-head"><div><span class="eyebrow">CATÁLOGO DE CANJES</span><h2>Recompensas disponibles</h2><p class="muted">Canjea puntos por recompensas publicadas. Cada solicitud queda sujeta a revisión.</p></div></div>
+<div id="rewardsList" class="mission-grid empty-state">Cargando recompensas…</div>
+<h3 class="subheading">Mis canjes</h3><div id="myRedemptions" class="panel empty-state">Todavía no tienes canjes.</div>
+</section>
+<section id="view-history" class="view hidden">
+<div class="section-head"><div><span class="eyebrow">MOVIMIENTOS</span><h2>Historial de actividad</h2></div></div>
+<div id="historyList" class="panel empty-state">Cargando historial…</div>
+</section>
+<section id="view-account" class="view hidden">
+<div class="section-head"><div><span class="eyebrow">PERFIL</span><h2>Mi cuenta</h2></div></div>
+<div class="panel account-panel">
+<p><span class="muted">Nombre</span><b id="accountName">—</b></p>
+<p><span class="muted">Correo</span><b id="accountEmail">—</b></p>
+<p><span class="muted">País</span><b id="accountCountry">—</b></p>
+<button id="logoutAccount" class="btn btn-outline">Cerrar sesión</button>
+</div>
+</section>
+<section id="view-admin" class="view hidden">
+<div class="section-head"><div><span class="eyebrow">SOLO PROPIETARIO</span><h2>Panel de administración</h2><p class="muted">Control de misiones, solicitudes y registros publicitarios.</p></div></div>
+<div class="stats admin-stats">
+<article class="stat-card"><span>INGRESOS PUBLICITARIOS REGISTRADOS</span><strong id="adminGross">US$0.00</strong><small>Ingresos confirmados por proveedor</small></article>
+<article class="stat-card"><span>PARTE DE ZENVORA</span><strong id="adminNet">US$0.00</strong><small>Participación neta registrada</small></article>
+<article class="stat-card"><span>PAGOS RECIBIDOS DE ANUNCIANTES</span><strong id="adminReceived">US$0.00</strong><small>Importes marcados como recibidos</small></article>
+</div>
+<div class="admin-grid">
+<article class="panel">
+<h3>Publicar una misión</h3>
+<form id="missionForm">
+<label>Título<input id="missionTitle" required maxlength="120"></label>
+<label>Descripción<textarea id="missionDescription" rows="3" maxlength="1000"></textarea></label>
+<label>Categoría<select id="missionCategory"><option value="general">General</option><option value="survey">Encuestas</option><option value="video">Videos</option><option value="task">Tareas</option><option value="referral">Referidos</option></select></label>
+<label>Recompensa en puntos<input id="missionReward" type="number" min="1" required></label>
+<label>Límite de aprobaciones (opcional)<input id="missionLimit" type="number" min="1"></label>
+<label class="check-label"><input id="missionActive" type="checkbox"> Publicar inmediatamente</label>
+<button class="btn btn-primary" type="submit">Guardar misión</button>
+</form>
+<div id="missionAdminNotice" class="notice hidden"></div>
+</article>
+<article class="panel">
+<h3>Publicar una recompensa</h3><p class="muted">Publica solo recompensas que ZENVORA pueda entregar.</p>
+<form id="rewardForm">
+<label>Nombre de la recompensa<input id="rewardTitle" required maxlength="120"></label>
+<label>Descripción<textarea id="rewardDescription" rows="3" maxlength="500"></textarea></label>
+<label>Costo en puntos<input id="rewardCost" type="number" min="1" step="1" required></label>
+<label class="check-label"><input id="rewardActive" type="checkbox"> Activar para los usuarios</label>
+<button class="btn btn-primary" type="submit">Guardar recompensa</button>
+</form>
+<div id="rewardAdminNotice" class="notice hidden"></div>
+</article>
+<article class="panel">
+<h3>Conectar proveedor publicitario</h3><p class="muted">Registra el proveedor. La publicación de anuncios requiere además la cuenta aprobada y su SDK o código oficial.</p>
+<form id="partnerForm">
+<label>Proveedor<input id="partnerProvider" required placeholder="Ej. Google AdMob"></label>
+<label>Nombre de cuenta / etiqueta<input id="partnerName" required placeholder="Cuenta de ZENVORA"></label>
+<label>ID público de editor (si existe)<input id="partnerAccount" maxlength="160"></label>
+<label>Estado<select id="partnerStatus"><option value="pending">Pendiente de aprobación</option><option value="active">Aprobado y activo</option><option value="paused">Pausado</option></select></label>
+<button class="btn btn-primary" type="submit">Guardar proveedor</button>
+</form>
+<div id="partnerAdminNotice" class="notice hidden"></div>
+</article>
+<article class="panel">
+<h3>Registrar ingreso publicitario confirmado</h3><p class="muted">Solo registra importes reales que el proveedor haya confirmado. Al verificar el evento, el sistema genera el registro de ingresos de ZENVORA.</p>
+<form id="adEventForm">
+<label>Proveedor<select id="eventPartner"><option value="">Sin proveedor asociado</option></select></label>
+<label>Tipo de evento<input id="eventType" required value="ad_revenue"></label>
+<label>Referencia del proveedor<input id="eventRef" maxlength="180" placeholder="ID de transacción / evento"></label>
+<label>Ingreso bruto<input id="eventGross" type="number" min="0" step="0.0001" required></label>
+<label>Parte del usuario (dinero)<input id="eventUserShare" type="number" min="0" step="0.0001" value="0" required></label>
+<label>Parte de ZENVORA<input id="eventPlatformShare" type="number" min="0" step="0.0001" value="0" required></label>
+<label>Moneda<select id="eventCurrency"><option>USD</option><option>DOP</option><option>EUR</option></select></label>
+<label>ID del usuario (si corresponde)<input id="eventUserId" placeholder="UUID de usuario"></label>
+<label>Puntos a acreditar al usuario<input id="eventRewardPoints" type="number" min="0" value="0"></label>
+<button class="btn btn-primary" type="submit">Registrar como pendiente</button>
+</form>
+<div id="eventAdminNotice" class="notice hidden"></div>
+</article>
+<article class="panel">
+<h3>Registrar pago recibido del proveedor</h3>
+<form id="adPayoutForm">
+<label>Proveedor<select id="payoutPartner"><option value="">Sin proveedor asociado</option></select></label>
+<label>Importe recibido<input id="payoutAmount" type="number" min="0" step="0.01" required></label>
+<label>Moneda<select id="payoutCurrency"><option>USD</option><option>DOP</option><option>EUR</option></select></label>
+<label>Referencia del pago<input id="payoutReference" maxlength="180"></label>
+<button class="btn btn-primary" type="submit">Registrar pago recibido</button>
+</form>
+<div id="payoutAdminNotice" class="notice hidden"></div>
+</article>
+</div>
+<article class="panel admin-list"><h3>Revisar misiones enviadas</h3><div id="adminSubmissions" class="empty-state">No hay envíos pendientes.</div></article>
+<article class="panel admin-list"><h3>Solicitudes de canje</h3><div id="adminRedemptions" class="empty-state">No hay canjes.</div></article>
+<article class="panel admin-list"><h3>Solicitudes de retiro</h3><div id="adminWithdrawals" class="empty-state">No hay solicitudes.</div></article>
+<article class="panel admin-list"><h3>Eventos publicitarios</h3><div id="adminAdEvents" class="empty-state">No hay eventos.</div></article>
+<article class="panel admin-list"><h3>Historial de ingresos de ZENVORA</h3><div id="adminRevenue" class="empty-state">Todavía no hay ingresos registrados.</div></article>
+</section>
+</section>
+<div id="globalNotice" class="toast hidden" role="status"></div>
 </main>
-<footer>© ZENVORA · Plataforma en desarrollo</footer>
-<script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const SUPABASE_URL = 'https://pupdcaxzweqnfochykyz.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_GzNQgDeQ3-D1Ri34GgwKIw_xr68T0-B';
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-const $ = id => document.getElementById(id);
-let mode = 'register';
-function show(id){['home','authPanel','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-function message(text,isError=false){$('notice').textContent=text;$('notice').className='notice'+(isError?' error':'');$('notice').style.display='block';}
-function setMode(next){mode=next;$('authTitle').textContent=next==='register'?'Crear cuenta':'Iniciar sesión';$('authSubtitle').textContent=next==='register'?'Regístrate para comenzar.':'Entra a tu cuenta de ZENVORA.';$('nameWrap').classList.toggle('hidden',next!=='register');$('countryWrap').classList.toggle('hidden',next!=='register');$('submitAuth').textContent=next==='register'?'Crear cuenta':'Iniciar sesión';$('switchText').textContent=next==='register'?'¿Ya tienes cuenta?':'¿No tienes cuenta?';$('switchMode').textContent=next==='register'?'Inicia sesión':'Regístrate';$('notice').style.display='none';show('authPanel');}
-$('goRegister').onclick=()=>setMode('register');$('goLogin').onclick=()=>setMode('login');$('backHome').onclick=()=>show('home');$('switchMode').onclick=e=>{e.preventDefault();setMode(mode==='register'?'login':'register');};
-$('authForm').addEventListener('submit',async e=>{
- e.preventDefault();const btn=$('submitAuth');btn.disabled=true;
- const email=$('email').value.trim();const password=$('password').value;let result;
- try{
-  if(mode==='register'){
-   result=await supabase.auth.signUp({email,password,options:{data:{display_name:$('displayName').value.trim(),country:$('country').value.trim()},emailRedirectTo:location.origin+location.pathname}});
-   if(result.error) throw result.error;
-   if(result.data.session){await ensureProfile(result.data.user);await loadDashboard(result.data.user);}
-   else message('Cuenta creada. Revisa tu correo y confirma la dirección antes de iniciar sesión.');
-  }else{
-   result=await supabase.auth.signInWithPassword({email,password});
-   if(result.error) throw result.error;
-   await ensureProfile(result.data.user);await loadDashboard(result.data.user);
-  }
- }catch(err){message(err.message||'No se pudo completar la operación.',true);}
- finally{btn.disabled=false;}
-});
-async function ensureProfile(user){
- const display=(user.user_metadata?.display_name||user.email?.split('@')[0]||'Usuario').toString();
- const country=(user.user_metadata?.country||'').toString();
- const {error}=await supabase.from('profiles').upsert({id:user.id,display_name:display,country,updated_at:new Date().toISOString()},{onConflict:'id'});
- if(error) console.warn('Perfil:',error.message);
-}
-async function loadDashboard(user){
- show('dashboard');$('logoutTop').classList.remove('hidden');$('userEmail').textContent=user.email||'';
- const {data:profile}=await supabase.from('profiles').select('display_name').eq('id',user.id).maybeSingle();
- $('userName').textContent=profile?.display_name||user.user_metadata?.display_name||'Usuario';
- const {data:ledger,error:ledgerError}=await supabase.from('points_ledger').select('points,reason,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10);
- if(!ledgerError){$('points').textContent=(ledger||[]).reduce((sum,row)=>sum+Number(row.points||0),0).toLocaleString('es-DO');}
- const {data:rewards,error:rewardError}=await supabase.from('rewards').select('id,title,description,points_cost').eq('is_active',true).order('points_cost');
- if(!rewardError){$('rewardCount').textContent=(rewards||[]).length;$('rewards').innerHTML=(rewards||[]).length?rewards.map(r=>`<div style="padding:12px 0;border-bottom:1px solid #2a3962"><b>${escapeHtml(r.title)}</b><div class="muted">${escapeHtml(r.description||'')}</div><small>${Number(r.points_cost)} puntos</small></div>`).join(''):'Todavía no hay recompensas publicadas.';}
- $('activity').innerHTML=(ledger||[]).length?ledger.map(x=>`<div style="padding:10px 0;border-bottom:1px solid #2a3962"><b>${Number(x.points)>0?'+':''}${Number(x.points)} puntos</b><div class="muted">${escapeHtml(x.reason||'Movimiento')} · ${new Date(x.created_at).toLocaleDateString('es-DO')}</div></div>`).join(''):'Todavía no tienes movimientos.';
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('logoutTop').onclick=async()=>{await supabase.auth.signOut();$('logoutTop').classList.add('hidden');show('home');};
-supabase.auth.onAuthStateChange((event,session)=>{if(session?.user)loadDashboard(session.user);});
-const {data:{session}}=await supabase.auth.getSession();if(session?.user)await loadDashboard(session.user);
-</script>
+<footer>© 2026 ZENVORA · Plataforma de recompensas en desarrollo</footer>
+<script type="module" src="app.js"></script>
 </body>
 </html>

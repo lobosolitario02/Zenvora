@@ -1,24 +1,61 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crear cuenta | ZENVORA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crear cuenta - ZENVORA</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.container {
+  background: #1c293b;
+  padding: 30px;
+  border-radius: 15px;
+  width: 85%;
+  max-width: 350px;
+  text-align: center;
+}
+h1 { color: #27d6b0; }
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 0;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+button {
+  background: #27d6b0;
+  color: #101827;
+  font-weight: bold;
+}
+a { color: #27d6b0; }
+</style>
 </head>
 <body>
-  <h1>Únete a ZENVORA</h1>
-  <p>Crea tu cuenta y comienza a ganar recompensas.</p>
-
-  <form>
-    <input type="text" placeholder="Nombre completo" required>
-    <br><br>
-    <input type="email" placeholder="Correo electrónico" required>
-    <br><br>
-    <input type="password" placeholder="Contraseña" required>
-    <br><br>
-    <button type="submit">Crear cuenta</button>
-  </form>
-
-  <p>¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a></p>
+<div class="container">
+<h1>ZENVORA</h1>
+<h3>Crear tu cuenta</h3>
+<form onsubmit="event.preventDefault(); alert('El registro estará disponible cuando conectemos el sistema de usuarios.');">
+<input type="text" placeholder="Nombre completo" required>
+<input type="email" placeholder="Correo electrónico" required>
+<input type="password" placeholder="Crear contraseña" minlength="8" required>
+<input type="password" placeholder="Confirmar contraseña" minlength="8" required>
+<button type="submit">Crear cuenta</button>
+</form>
+<p>¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a></p>
+<a href="index.html">Volver al inicio</a>
+</div>
 </body>
 </html>
+
+HTML
